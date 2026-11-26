@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 708" width="1200" height="708">
+<title>Distrito Federal — municípios</title>
+<style>.mun{fill:#e8eef3;stroke:#4a5a68;stroke-width:0.6;stroke-linejoin:round}.mun:hover{fill:#9fc1dd}.dist{fill:none;stroke:#4a5a68;stroke-width:0.4;stroke-dasharray:2 2;stroke-linejoin:round;pointer-events:none}</style>
+<g id="municipios">
+<path id="m5300108" class="mun" data-nome="Brasília" d="M337.2,697.8L815.9,697.6L1190.0,697.8L1188.2,680.7L1115.5,636.7L1107.4,587.3L1125.1,546.5L1105.0,493.8L1120.1,418.6L1182.3,316.9L1185.2,255.2L1162.3,238.0L1159.3,170.3L1173.5,131.3L1106.2,103.1L1057.3,65.0L1057.3,10.0L632.1,10.4L113.4,10.6L113.8,161.9L72.2,185.8L63.7,265.7L103.7,281.2L102.8,321.1L61.5,380.7L31.5,394.7L10.0,440.3L23.3,521.4L51.5,557.0L19.5,697.4L337.2,697.8Z"><title>Brasília</title></path>
+</g>
+<g id="distritos">
+<path id="d530010805" class="dist" data-nome="Brasília" data-municipio="5300108" d="M337.2,697.8L815.9,697.6L1190.0,697.8L1188.2,680.7L1115.5,636.7L1107.4,587.3L1125.1,546.5L1105.0,493.8L1120.1,418.6L1182.3,316.9L1185.2,255.2L1162.3,238.0L1159.3,170.3L1173.5,131.3L1106.2,103.1L1057.3,65.0L1057.3,10.0L632.1,10.4L113.4,10.6L113.8,161.9L72.2,185.8L63.7,265.7L103.7,281.2L102.8,321.1L61.5,380.7L31.5,394.7L10.0,440.3L23.3,521.4L51.5,557.0L19.5,697.4L337.2,697.8Z"><title>Brasília</title></path>
+</g>
+</svg>

@@ -24,7 +24,8 @@ for f in data["features"]:
     polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
     keep = [p for p in polys if not oceanica(p)]
     if len(keep) < len(polys):
-        print(f"{f['properties'].get('codarea')}: removidos {len(polys) - len(keep)} polígono(s)",
+        p = f["properties"]
+        print(f"{p.get('codarea') or p.get('CD_DIST')}: removidos {len(polys) - len(keep)} polígono(s)",
               file=sys.stderr)
     if not keep:
         continue
