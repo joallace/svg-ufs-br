@@ -19,3 +19,9 @@ Nomes de municípios e distritos vêm da API de localidades (`dados/<UF>_municip
 - `remove_ilhas.py <entrada.geojson> <saida.geojson>`
 - `gpkg2geojson.py <entrada.gpkg> <saida.geojson>` (sem GDAL)
 - `gerar_minima_distritos.sh` regenera `svg_minima/` a partir de `dados_distritos/` (requer `npx`/mapshaper; intermediários em `build/`).
+- `make_areas.py <entrada.svg> <areas.json|areas.csv> <saida.svg> [--fonte 14] [--sem-rotulos] [--area-minima 0.5] [--manter-internas]`
+  acrescenta a um SVG uma camada de áreas: cada área junta municípios (`m<código>`) e/ou distritos (`d<código>`, só nos SVGs com camada de distritos) num único contorno dissolvido, com o nome no centro visual (polo de inacessibilidade). Ex. de `areas.json`:
+  ```json
+  [{"nome": "Entorno de Campina", "ids": ["m2500403", "m2501104", "d250400920"], "cor": "#fdb462"}]
+  ```
+  ou `{"Nome": ["m...", ...]}`, ou CSV com colunas `nome,id[,cor]`. Formato de saída no docstring do script.
