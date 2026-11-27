@@ -5,9 +5,9 @@ Ferramenta de geração de SVGs das UFs do Brasil a partir de dados divulgados p
 
 | Pasta | Origem da geometria | Distritos |
 |---|---|---|
-| `svg/` | API de malhas v3, `qualidade=maxima` (malha 2022) | não |
-| `svg_intermediaria/` | API de malhas v3, `qualidade=intermediaria` | não |
-| `svg_minima/` | API de malhas v3, `qualidade=minima` | não |
+| `svg/` | API de malhas v4, `qualidade=maxima` | não |
+| `svg_intermediaria/` | API de malhas v4, `qualidade=intermediaria` | não |
+| `svg_minima/` | API de malhas v4, `qualidade=minima` | não |
 | `svg_minima/distritos/` | malha de distritos do Censo 2022 (FTP do IBGE), simplificada com mapshaper (`interval=1500` m) | sim |
 
 Em todas as versões as ilhas oceânicas (Fernando de Noronha, Trindade e Martim Vaz) são removidas por `remove_ilhas.py`.
@@ -15,6 +15,7 @@ Nomes de municípios e distritos vêm da API de localidades (`dados/<UF>_municip
 
 ## Scripts
 
+- `gerar_malhas_api.sh [--forcar]` baixa as malhas municipais da API de malhas v4 (`dados/`, `dados_intermediaria/`, `dados_minima/`) e regenera `svg/`, `svg_intermediaria/` e `svg_minima/`. A v4 ignora `periodo` e sempre serve a malha vigente; os GeoJSON versionados registram a edição usada. `--forcar` baixa de novo as malhas já presentes.
 - `make_svg.py <malha.geojson> <saida.svg> "<título>" [nomes.json] [--distritos distritos.geojson [--nomes-distritos distritos.json]]`
 - `remove_ilhas.py <entrada.geojson> <saida.geojson>`
 - `gpkg2geojson.py <entrada.gpkg> <saida.geojson>` (sem GDAL)
