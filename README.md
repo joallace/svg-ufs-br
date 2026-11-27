@@ -20,6 +20,10 @@ Nomes de municípios e distritos vêm da API de localidades (`dados/<UF>_municip
 - `remove_ilhas.py <entrada.geojson> <saida.geojson>`
 - `gpkg2geojson.py <entrada.gpkg> <saida.geojson>` (sem GDAL)
 - `gerar_minima_distritos.sh` regenera `svg_distritos/` a partir de `dados_distritos/` (requer `npx`/mapshaper; intermediários em `build/`).
+  Com `--nacional <arquivo.gpkg|.geojson> [--campo-dist X ...]` usa um único arquivo nacional de distritos, dividido por UF por `dividir_distritos.py`.
+- `inspecionar_distritos.py <arquivo>` mostra só a estrutura de um arquivo de distritos (camadas, campos, tipos, SRS, formato dos valores), sem imprimir nomes, códigos ou coordenadas — a saída pode ser compartilhada.
+- `dividir_distritos.py <entrada> <pasta> [--campo-dist X] [--campo-mun X] [--campo-nome-dist X] [--campo-nome-mun X]`
+  divide uma malha nacional em `<UF>_bruto.geojson` com campos normalizados (`CD_DIST`, `CD_MUN`, `NM_DIST`, `NM_MUN`) e compara os códigos com a API de localidades, imprimindo só contagens.
 - `make_areas.py <entrada.svg> <areas.json|areas.csv> <saida.svg> [--fonte 14] [--sem-rotulos] [--area-minima 0.5] [--manter-internas]`
   acrescenta a um SVG uma camada de áreas: cada área junta municípios (`m<código>`) e/ou distritos (`d<código>`, só nos SVGs com camada de distritos) num único contorno dissolvido, com o nome no centro visual (polo de inacessibilidade). Ex. de `areas.json`:
   ```json
