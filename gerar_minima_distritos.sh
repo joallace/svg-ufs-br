@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Gera svg_minima/<UF>_municipios.svg a partir da malha de distritos do Censo 2022.
+# Gera svg_distritos/<UF>_municipios.svg a partir da malha de distritos do Censo 2022.
 #
 # Para cada UF:
 #   1. converte dados_distritos/<UF>_distritos_CD2022.gpkg (ou .zip com shapefile) em GeoJSON;
@@ -17,7 +17,7 @@ cd "$(dirname "$0")"
 INTERVALO=1500   # metros; calibrado para ficar próximo da malha "minima" da API
 MAPSHAPER="npx -y mapshaper@0.8.12"
 B=build/minima
-mkdir -p "$B" svg_minima
+mkdir -p "$B" svg_distritos
 
 python3 -I -c "import json;[print(e['id'],e['sigla'],e['nome'],sep='\t') for e in json.load(open('dados/estados.json'))]" |
 while IFS=$'\t' read -r id uf nome; do
@@ -44,7 +44,7 @@ while IFS=$'\t' read -r id uf nome; do
     -o "$B/${uf}_municipios.geojson" format=geojson precision=0.00001 > /dev/null 2>&1
 
   printf '%s: ' "$uf"
-  python3 -I make_svg.py "$B/${uf}_municipios.geojson" "svg_minima/${uf}_municipios.svg" \
+  python3 -I make_svg.py "$B/${uf}_municipios.geojson" "svg_distritos/${uf}_municipios.svg" \
     "$nome — municípios" "dados/${uf}_municipios.json" \
     --distritos "$B/${uf}_distritos.geojson" --nomes-distritos "dados/${uf}_distritos.json"
 done

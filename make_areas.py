@@ -17,7 +17,7 @@ CSV com cabeçalho "nome,id" (e opcionalmente "cor"), uma linha por parte.
 Os ids são os dos <path> do SVG: "m" + código do município (7 dígitos) ou
 "d" + código do distrito (9 dígitos). Códigos sem prefixo também são aceitos
 (7 dígitos = município, 9 = distrito). Distritos só existem nos SVGs com a
-camada de distritos (svg_minima/distritos/).
+camada de distritos (svg_distritos/).
 
 Resultado
 ---------
