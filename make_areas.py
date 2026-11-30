@@ -5,6 +5,7 @@ escrito no centro visual.
 Uso: python3 make_areas.py <entrada.svg> <areas.json|areas.csv> <saida.svg>
                            [--fonte 14] [--sem-rotulos] [--area-minima 0.5]
                            [--manter-internas] [--sem-aproximar] [--offline]
+                           [--ignore-not-found]
 
 Formato das áreas
 -----------------
@@ -29,8 +30,10 @@ no SVG e o distrito existente que o contém ("de origem") é dividido em célula
 de Voronoi entre a sede dele e a(s) do(s) distrito(s) novo(s); nas áreas, o de
 origem passa a valer só a sua célula. Se o próprio município é novo (ausente do
 SVG), usa-se o contorno da malha municipal da API (dados/), sem recortar os
-vizinhos. Distritos sem coordenada conhecida ou fora do mapa são ignorados com
-aviso; códigos que não existem na API continuam sendo erro. Os contornos
+vizinhos. Ids que não podem ser desenhados (ausentes do SVG e da API, distritos
+sem coordenada conhecida ou fora do mapa) interrompem a execução com a lista
+completa e o motivo de cada um; com --ignore-not-found eles viram aviso, são
+descartados e áreas que ficarem vazias são omitidas. Os contornos
 estimados aparecem também em <g id="distritos-aproximados"> (tracejado
 vermelho), com data-fonte dizendo de onde veio a posição.
 --sem-aproximar volta ao comportamento antigo (ausente = erro); --offline não
@@ -78,6 +81,9 @@ ap.add_argument("--sem-aproximar", action="store_true",
                 help="distritos ausentes do SVG são erro, em vez de aproximados")
 ap.add_argument("--offline", action="store_true",
                 help="para distritos ausentes, usa só o cache dados/distritos_localizados.json")
+ap.add_argument("--ignore-not-found", "--ignorar-nao-encontrados", action="store_true",
+                help="ids que não podem ser desenhados (ausentes, sem coordenada, fora do mapa) "
+                     "viram aviso e são descartados, em vez de interromper")
 args = ap.parse_args()
 
 PALETA = ["#8dd3c7", "#ffffb3", "#bebada", "#fb8072", "#80b1d3", "#fdb462",
@@ -142,17 +148,18 @@ if tem_distritos and not args.sem_aproximar and any(i[0] == "d" for i in faltam)
     finally:
         LD.salvar_cache(cache_loc)
 
-erros = []
-for a in areas:
-    falta = [i for i in a["ids"] if i not in paths and i not in aprox]
-    if falta:
-        erros.append(f'  {a["nome"]}: {" ".join(falta)}')
-if erros:
-    dica = "" if tem_distritos else " (este SVG não tem camada de distritos)"
-    if tem_distritos and not args.sem_aproximar:
-        dica = (" nem na API de localidades" +
-                (" (--offline: só o cache foi consultado)" if args.offline else ""))
-    sys.exit("ids não encontrados no SVG" + dica + ":\n" + "\n".join(erros))
+# ids que não dá para desenhar -> motivo; verificados todos juntos antes da saída
+nao_achados = {}
+for i in faltam:
+    if i in aprox:
+        continue
+    if i[0] == "d" and not tem_distritos:
+        nao_achados[i] = "este SVG não tem camada de distritos"
+    elif i[0] == "d" and not args.sem_aproximar:
+        nao_achados[i] = ("ausente do SVG e do cache (--offline)" if args.offline
+                          else "ausente do SVG e da API de localidades")
+    else:
+        nao_achados[i] = "ausente do SVG"
 
 dono, sobrepostos = {}, defaultdict(list)
 for a in areas:
@@ -377,9 +384,8 @@ if aprox:
     sem_pos = [i for i, r in aprox.items() if r["lat"] is None]
     for i in sem_pos:
         r = aprox.pop(i)
-        print(f'aviso: {i} ({r["nome"]}, {r["municipio_nome"]}) não existe na malha do SVG e não foi '
-              f'localizado; ignorado. Para incluí-lo, ponha "lat"/"lon" em '
-              f'{os.path.relpath(LD.CACHE)}', file=sys.stderr)
+        nao_achados[i] = (f'{r["nome"]} ({r["municipio_nome"]}): fora da malha e sem coordenada; '
+                          f'ponha "lat"/"lon" em {os.path.relpath(LD.CACHE)}')
     projs, pais = {}, defaultdict(dict)
     vb_w, vb_h = map(float, re.search(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', svg).groups())
     dist_rings = {k: parse_d(d) for k, (d, mun) in paths.items() if k[0] == "d"}
@@ -410,8 +416,7 @@ if aprox:
             if border_dist2(dist_rings[perto], x, y) <= 200 ** 2:  # 20 px
                 dentro = [perto]
         if not dentro:
-            print(f'aviso: {i} ({r["nome"]}) cai fora do mapa ({x / 10:.0f},{y / 10:.0f} px); ignorado',
-                  file=sys.stderr)
+            nao_achados[i] = f'{r["nome"]}: cai fora do mapa ({x / 10:.0f},{y / 10:.0f} px)'
             continue
         pais[dentro[0]][i] = (x, y)
     for pai, novos in pais.items():
@@ -435,10 +440,24 @@ if aprox:
             print(f'{i} ({r["nome"]}): aproximado dentro de {pai} '
                   f'({len(novos)} novo(s) no mesmo distrito; posição: {r["fonte"]})', file=sys.stderr)
     LD.salvar_cache(cache_loc)
-    ignorados = {i for i in aprox if i not in paths} | set(sem_pos)
-    if ignorados:
-        for a in areas:
-            a["ids"] = [i for i in a["ids"] if i not in ignorados]
+
+if nao_achados:
+    linhas = []
+    for a in areas:
+        for i in a["ids"]:
+            if i in nao_achados:
+                linhas.append(f'  {a["nome"]}: {i} — {nao_achados[i]}')
+    if not args.ignore_not_found:
+        sys.exit("ids não encontrados:\n" + "\n".join(linhas) +
+                 "\n(--ignore-not-found gera o SVG sem eles)")
+    print("aviso: ids não encontrados, ignorados (--ignore-not-found):\n" + "\n".join(linhas),
+          file=sys.stderr)
+    for a in areas:
+        a["ids"] = [i for i in a["ids"] if i not in nao_achados]
+    vazias = [a["nome"] for a in areas if not a["ids"]]
+    if vazias:
+        print(f'aviso: área(s) sem nenhuma parte, omitida(s): {", ".join(vazias)}', file=sys.stderr)
+        areas = [a for a in areas if a["ids"]]
 
 
 # ---------------------------------------------------------------- saída

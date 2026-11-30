@@ -31,4 +31,5 @@ Nomes de municípios e distritos vêm da API de localidades (`dados/<UF>_municip
   ```
   ou `{"Nome": ["m...", ...]}`, ou CSV com colunas `nome,id[,cor]`. Formato de saída no docstring do script.
   Distritos que existem na API de localidades mas não na malha do Censo 2022 (criados depois dele) são aproximados: a posição da sede vem de `localizar_distritos.py` e o distrito que a contém é dividido por Voronoi entre as sedes (detalhes no docstring). `--sem-aproximar` trata-os como erro; `--offline` usa só o cache.
+  Ids que não podem ser desenhados (ausentes do SVG e da API, sem coordenada, fora do mapa) interrompem a execução listando cada um com o motivo; `--ignore-not-found` gera o SVG mesmo assim, descartando-os com aviso (áreas que ficarem vazias são omitidas).
 - `localizar_distritos.py <código> ... | --faltantes [--relocalizar]` localiza (lat/lon) distritos pela API de localidades + base Localidades do Brasil 2022 do IBGE + Nominatim/OpenStreetMap (validado contra a malha do município) e guarda em `dados/distritos_localizados.json`. Para corrigir ou completar uma posição, edite o arquivo com `"lat"`, `"lon"` e `"fonte": "manual"`.
