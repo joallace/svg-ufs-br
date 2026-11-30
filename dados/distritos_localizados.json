@@ -1,0 +1,803 @@
+{
+ "110028805": {
+  "nome": "Rolim de Moura",
+  "municipio": "1100288",
+  "municipio_nome": "Rolim de Moura",
+  "uf": "RO",
+  "lat": -11.7251,
+  "lon": -61.554298,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "110028811": {
+  "nome": "Nova Estrela",
+  "municipio": "1100288",
+  "municipio_nome": "Rolim de Moura",
+  "uf": "RO",
+  "lat": -11.7257,
+  "lon": -61.551498,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "110149205": {
+  "nome": "São Francisco do Guaporé",
+  "municipio": "1101492",
+  "municipio_nome": "São Francisco do Guaporé",
+  "uf": "RO",
+  "lat": -12.0794,
+  "lon": -63.567699,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "110149215": {
+  "nome": "Pedras Negras",
+  "municipio": "1101492",
+  "municipio_nome": "São Francisco do Guaporé",
+  "uf": "RO",
+  "lat": -12.850183,
+  "lon": -62.902257,
+  "fonte": "nominatim:node/416643387"
+ },
+ "110149220": {
+  "nome": "Santo Antônio do Guaporé",
+  "municipio": "1101492",
+  "municipio_nome": "São Francisco do Guaporé",
+  "uf": "RO",
+  "lat": null,
+  "lon": null,
+  "fonte": "nao-encontrado"
+ },
+ "150095805": {
+  "nome": "Aurora do Pará",
+  "municipio": "1500958",
+  "municipio_nome": "Aurora do Pará",
+  "uf": "PA",
+  "lat": -2.1293,
+  "lon": -47.5662,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "150095806": {
+  "nome": "Santana do Capim",
+  "municipio": "1500958",
+  "municipio_nome": "Aurora do Pará",
+  "uf": "PA",
+  "lat": -2.038346,
+  "lon": -47.749629,
+  "fonte": "nominatim:node/416652766"
+ },
+ "260545905": {
+  "nome": "Fernando de Noronha",
+  "municipio": "2605459",
+  "municipio_nome": "Fernando de Noronha",
+  "uf": "PE",
+  "lat": -3.8413,
+  "lon": -32.4109,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "260930305": {
+  "nome": "Mirandiba",
+  "municipio": "2609303",
+  "municipio_nome": "Mirandiba",
+  "uf": "PE",
+  "lat": -8.1193,
+  "lon": -38.729198,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "260930311": {
+  "nome": "Cachoeirinha",
+  "municipio": "2609303",
+  "municipio_nome": "Mirandiba",
+  "uf": "PE",
+  "lat": -8.0186,
+  "lon": -38.804298,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "290580021": {
+  "nome": "Travessão",
+  "municipio": "2905800",
+  "municipio_nome": "Camamu",
+  "uf": "BA",
+  "lat": -14.1503,
+  "lon": -39.330399,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "291470305": {
+  "nome": "Itaberaba",
+  "municipio": "2914703",
+  "municipio_nome": "Itaberaba",
+  "uf": "BA",
+  "lat": -12.5318,
+  "lon": -40.305401,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "291470306": {
+  "nome": "Vila São Vicente",
+  "municipio": "2914703",
+  "municipio_nome": "Itaberaba",
+  "uf": "BA",
+  "lat": -12.5149,
+  "lon": -39.939098,
+  "fonte": "ibge-localidades-2022:nome-sem-prefixo"
+ },
+ "291700305": {
+  "nome": "Itiúba",
+  "municipio": "2917003",
+  "municipio_nome": "Itiúba",
+  "uf": "BA",
+  "lat": -10.6941,
+  "lon": -39.852501,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "291700306": {
+  "nome": "Engenheiro Rômulo Campos",
+  "municipio": "2917003",
+  "municipio_nome": "Itiúba",
+  "uf": "BA",
+  "lat": -10.6648,
+  "lon": -39.7486,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "291700307": {
+  "nome": "Jacurici da Leste",
+  "municipio": "2917003",
+  "municipio_nome": "Itiúba",
+  "uf": "BA",
+  "lat": null,
+  "lon": null,
+  "fonte": "nao-encontrado"
+ },
+ "291700308": {
+  "nome": "Piaus",
+  "municipio": "2917003",
+  "municipio_nome": "Itiúba",
+  "uf": "BA",
+  "lat": -10.58,
+  "lon": -39.7686,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "291700309": {
+  "nome": "Bela Vista de Covas",
+  "municipio": "2917003",
+  "municipio_nome": "Itiúba",
+  "uf": "BA",
+  "lat": null,
+  "lon": null,
+  "fonte": "nao-encontrado"
+ },
+ "291840705": {
+  "nome": "Juazeiro",
+  "municipio": "2918407",
+  "municipio_nome": "Juazeiro",
+  "uf": "BA",
+  "lat": -9.4112,
+  "lon": -40.5051,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "291840741": {
+  "nome": "Distrito de Mandacaru",
+  "municipio": "2918407",
+  "municipio_nome": "Juazeiro",
+  "uf": "BA",
+  "lat": -9.4186,
+  "lon": -40.421902,
+  "fonte": "ibge-localidades-2022:nome-sem-prefixo"
+ },
+ "292070010": {
+  "nome": "Ibiaçu",
+  "municipio": "2920700",
+  "municipio_nome": "Maraú",
+  "uf": "BA",
+  "lat": -14.2579,
+  "lon": -39.2649,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "292335705": {
+  "nome": "Ourolândia",
+  "municipio": "2923357",
+  "municipio_nome": "Ourolândia",
+  "uf": "BA",
+  "lat": -10.9694,
+  "lon": -41.0816,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "292335711": {
+  "nome": "Alazão",
+  "municipio": "2923357",
+  "municipio_nome": "Ourolândia",
+  "uf": "BA",
+  "lat": -10.8822,
+  "lon": -41.038601,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "292525305": {
+  "nome": "Ponto Novo",
+  "municipio": "2925253",
+  "municipio_nome": "Ponto Novo",
+  "uf": "BA",
+  "lat": -10.8649,
+  "lon": -40.134201,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "292525306": {
+  "nome": "Barracas",
+  "municipio": "2925253",
+  "municipio_nome": "Ponto Novo",
+  "uf": "BA",
+  "lat": -11.0793,
+  "lon": -40.0779,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "292525307": {
+  "nome": "Nova Represa",
+  "municipio": "2925253",
+  "municipio_nome": "Ponto Novo",
+  "uf": "BA",
+  "lat": -11.005574,
+  "lon": -40.101091,
+  "fonte": "nominatim:node/5668760637"
+ },
+ "292630105": {
+  "nome": "Riachão do Jacuípe",
+  "municipio": "2926301",
+  "municipio_nome": "Riachão do Jacuípe",
+  "uf": "BA",
+  "lat": -11.8082,
+  "lon": -39.385601,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "292630116": {
+  "nome": "Chapada",
+  "municipio": "2926301",
+  "municipio_nome": "Riachão do Jacuípe",
+  "uf": "BA",
+  "lat": -11.6694,
+  "lon": -39.3787,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "292630117": {
+  "nome": "Vila Aparecida",
+  "municipio": "2926301",
+  "municipio_nome": "Riachão do Jacuípe",
+  "uf": "BA",
+  "lat": -11.7039,
+  "lon": -39.5275,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "293200205": {
+  "nome": "Uauá",
+  "municipio": "2932002",
+  "municipio_nome": "Uauá",
+  "uf": "BA",
+  "lat": -9.8437,
+  "lon": -39.482899,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "293200216": {
+  "nome": "Lagoa dos Pires",
+  "municipio": "2932002",
+  "municipio_nome": "Uauá",
+  "uf": "BA",
+  "lat": -10.014,
+  "lon": -39.495701,
+  "fonte": "ibge-localidades-2022:parecido(Lagoa do Pires)"
+ },
+ "310110245": {
+  "nome": "São José do Limoeiro",
+  "municipio": "3101102",
+  "municipio_nome": "Aimorés",
+  "uf": "MG",
+  "lat": -19.5711,
+  "lon": -41.374699,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "310890925": {
+  "nome": "Bom Sucesso da Mantiqueira",
+  "municipio": "3108909",
+  "municipio_nome": "Brazópolis",
+  "uf": "MG",
+  "lat": null,
+  "lon": null,
+  "fonte": "nao-encontrado"
+ },
+ "311265305": {
+  "nome": "Capitão Andrade",
+  "municipio": "3112653",
+  "municipio_nome": "Capitão Andrade",
+  "uf": "MG",
+  "lat": -19.072001,
+  "lon": -41.860001,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "311265306": {
+  "nome": "Bom Jesus da Vista Alegre",
+  "municipio": "3112653",
+  "municipio_nome": "Capitão Andrade",
+  "uf": "MG",
+  "lat": -19.064699,
+  "lon": -41.786098,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "311370116": {
+  "nome": "Francisco Sá de Carlos Chagas",
+  "municipio": "3113701",
+  "municipio_nome": "Carlos Chagas",
+  "uf": "MG",
+  "lat": null,
+  "lon": null,
+  "fonte": "nao-encontrado"
+ },
+ "311370117": {
+  "nome": "Mayrink",
+  "municipio": "3113701",
+  "municipio_nome": "Carlos Chagas",
+  "uf": "MG",
+  "lat": null,
+  "lon": null,
+  "fonte": "nao-encontrado"
+ },
+ "311380005": {
+  "nome": "Carmésia",
+  "municipio": "3113800",
+  "municipio_nome": "Carmésia",
+  "uf": "MG",
+  "lat": -19.087,
+  "lon": -43.141899,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "311380006": {
+  "nome": "Goiabas",
+  "municipio": "3113800",
+  "municipio_nome": "Carmésia",
+  "uf": "MG",
+  "lat": -19.120199,
+  "lon": -43.219299,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "312200930": {
+  "nome": "Vargem Grande do Divino",
+  "municipio": "3122009",
+  "municipio_nome": "Divino",
+  "uf": "MG",
+  "lat": null,
+  "lon": null,
+  "fonte": "nao-encontrado"
+ },
+ "312420315": {
+  "nome": "São Sebastião da Barra de Espera Feliz",
+  "municipio": "3124203",
+  "municipio_nome": "Espera Feliz",
+  "uf": "MG",
+  "lat": null,
+  "lon": null,
+  "fonte": "nao-encontrado"
+ },
+ "313110905": {
+  "nome": "Inimutaba",
+  "municipio": "3131109",
+  "municipio_nome": "Inimutaba",
+  "uf": "MG",
+  "lat": -18.728001,
+  "lon": -44.362202,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "313110910": {
+  "nome": "Gentil de Matos",
+  "municipio": "3131109",
+  "municipio_nome": "Inimutaba",
+  "uf": "MG",
+  "lat": -18.615999,
+  "lon": -44.289799,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "313115805": {
+  "nome": "Ipaba",
+  "municipio": "3131158",
+  "municipio_nome": "Ipaba",
+  "uf": "MG",
+  "lat": -19.411699,
+  "lon": -42.419701,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "313115820": {
+  "nome": "Boachá",
+  "municipio": "3131158",
+  "municipio_nome": "Ipaba",
+  "uf": "MG",
+  "lat": -19.3738,
+  "lon": -42.362801,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "313460805": {
+  "nome": "Jaboticatubas",
+  "municipio": "3134608",
+  "municipio_nome": "Jaboticatubas",
+  "uf": "MG",
+  "lat": -19.517599,
+  "lon": -43.746498,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "313460815": {
+  "nome": "São José da Serra",
+  "municipio": "3134608",
+  "municipio_nome": "Jaboticatubas",
+  "uf": "MG",
+  "lat": -19.444099,
+  "lon": -43.636002,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "313560510": {
+  "nome": "Barrocão de Jequitaí",
+  "municipio": "3135605",
+  "municipio_nome": "Jequitaí",
+  "uf": "MG",
+  "lat": null,
+  "lon": null,
+  "fonte": "nao-encontrado"
+ },
+ "313860905": {
+  "nome": "Lima Duarte",
+  "municipio": "3138609",
+  "municipio_nome": "Lima Duarte",
+  "uf": "MG",
+  "lat": -21.8391,
+  "lon": -43.792,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "313860925": {
+  "nome": "Manejo",
+  "municipio": "3138609",
+  "municipio_nome": "Lima Duarte",
+  "uf": "MG",
+  "lat": -21.810801,
+  "lon": -43.731701,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "313860930": {
+  "nome": "Orvalho",
+  "municipio": "3138609",
+  "municipio_nome": "Lima Duarte",
+  "uf": "MG",
+  "lat": -21.790001,
+  "lon": -43.675201,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "313930005": {
+  "nome": "Manga",
+  "municipio": "3139300",
+  "municipio_nome": "Manga",
+  "uf": "MG",
+  "lat": -14.7565,
+  "lon": -43.933601,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "313930030": {
+  "nome": "São José das Traíras",
+  "municipio": "3139300",
+  "municipio_nome": "Manga",
+  "uf": "MG",
+  "lat": -14.8008,
+  "lon": -44.132702,
+  "fonte": "ibge-localidades-2022:parecido(São José dos Trairas)"
+ },
+ "313930035": {
+  "nome": "Brejo de São Caetano",
+  "municipio": "3139300",
+  "municipio_nome": "Manga",
+  "uf": "MG",
+  "lat": -14.64714,
+  "lon": -44.035129,
+  "fonte": "nominatim:node/416764923"
+ },
+ "314290816": {
+  "nome": "Novo Riachinho",
+  "municipio": "3142908",
+  "municipio_nome": "Monte Azul",
+  "uf": "MG",
+  "lat": null,
+  "lon": null,
+  "fonte": "nao-encontrado"
+ },
+ "314330246": {
+  "nome": "Pedra Preta dos Montes",
+  "municipio": "3143302",
+  "municipio_nome": "Montes Claros",
+  "uf": "MG",
+  "lat": null,
+  "lon": null,
+  "fonte": "nao-encontrado"
+ },
+ "314340110": {
+  "nome": "Mococa das Gerais",
+  "municipio": "3143401",
+  "municipio_nome": "Monte Sião",
+  "uf": "MG",
+  "lat": null,
+  "lon": null,
+  "fonte": "nao-encontrado"
+ },
+ "314345010": {
+  "nome": "Areião de Minas",
+  "municipio": "3143450",
+  "municipio_nome": "Montezuma",
+  "uf": "MG",
+  "lat": null,
+  "lon": null,
+  "fonte": "nao-encontrado"
+ },
+ "315560331": {
+  "nome": "Nova Aurora de Minas",
+  "municipio": "3155603",
+  "municipio_nome": "Rio Pardo de Minas",
+  "uf": "MG",
+  "lat": null,
+  "lon": null,
+  "fonte": "nao-encontrado"
+ },
+ "315645205": {
+  "nome": "Rosário da Limeira",
+  "municipio": "3156452",
+  "municipio_nome": "Rosário da Limeira",
+  "uf": "MG",
+  "lat": -20.9797,
+  "lon": -42.510502,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "315645210": {
+  "nome": "Ancorado",
+  "municipio": "3156452",
+  "municipio_nome": "Rosário da Limeira",
+  "uf": "MG",
+  "lat": -21.008014,
+  "lon": -42.550242,
+  "fonte": "nominatim:node/12038351886"
+ },
+ "315900105": {
+  "nome": "Santana do Riacho",
+  "municipio": "3159001",
+  "municipio_nome": "Santana do Riacho",
+  "uf": "MG",
+  "lat": -19.170099,
+  "lon": -43.716301,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "315900111": {
+  "nome": "Lapinha da Serra",
+  "municipio": "3159001",
+  "municipio_nome": "Santana do Riacho",
+  "uf": "MG",
+  "lat": -19.1217,
+  "lon": -43.679001,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "315950605": {
+  "nome": "Santa Rita do Itueto",
+  "municipio": "3159506",
+  "municipio_nome": "Santa Rita do Itueto",
+  "uf": "MG",
+  "lat": -19.3587,
+  "lon": -41.379799,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "315950611": {
+  "nome": "Aldeamento",
+  "municipio": "3159506",
+  "municipio_nome": "Santa Rita do Itueto",
+  "uf": "MG",
+  "lat": -19.377817,
+  "lon": -41.318599,
+  "fonte": "nominatim:node/416656750"
+ },
+ "315950612": {
+  "nome": "Santaninha",
+  "municipio": "3159506",
+  "municipio_nome": "Santa Rita do Itueto",
+  "uf": "MG",
+  "lat": -19.530918,
+  "lon": -41.401531,
+  "fonte": "nominatim:node/416656747"
+ },
+ "316045405": {
+  "nome": "Santo Antônio do Retiro",
+  "municipio": "3160454",
+  "municipio_nome": "Santo Antônio do Retiro",
+  "uf": "MG",
+  "lat": -15.3412,
+  "lon": -42.624401,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "316045410": {
+  "nome": "São Joaquim do Retiro",
+  "municipio": "3160454",
+  "municipio_nome": "Santo Antônio do Retiro",
+  "uf": "MG",
+  "lat": null,
+  "lon": null,
+  "fonte": "nao-encontrado"
+ },
+ "316045415": {
+  "nome": "Caroba",
+  "municipio": "3160454",
+  "municipio_nome": "Santo Antônio do Retiro",
+  "uf": "MG",
+  "lat": -15.4123,
+  "lon": -42.5989,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "316294805": {
+  "nome": "São José da Barra",
+  "municipio": "3162948",
+  "municipio_nome": "São José da Barra",
+  "uf": "MG",
+  "lat": -20.718201,
+  "lon": -46.311699,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "316294806": {
+  "nome": "Bom Jesus dos Campos",
+  "municipio": "3162948",
+  "municipio_nome": "São José da Barra",
+  "uf": "MG",
+  "lat": -20.766399,
+  "lon": -46.216599,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "316350805": {
+  "nome": "São José do Jacuri",
+  "municipio": "3163508",
+  "municipio_nome": "São José do Jacuri",
+  "uf": "MG",
+  "lat": -18.2768,
+  "lon": -42.671398,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "316350820": {
+  "nome": "Bom Jesus do Tabuleiro",
+  "municipio": "3163508",
+  "municipio_nome": "São José do Jacuri",
+  "uf": "MG",
+  "lat": -18.2449,
+  "lon": -42.5928,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "316350825": {
+  "nome": "São Judas Tadeu de Tabatinga",
+  "municipio": "3163508",
+  "municipio_nome": "São José do Jacuri",
+  "uf": "MG",
+  "lat": null,
+  "lon": null,
+  "fonte": "nao-encontrado"
+ },
+ "411410405": {
+  "nome": "Mandaguaçu",
+  "municipio": "4114104",
+  "municipio_nome": "Mandaguaçu",
+  "uf": "PR",
+  "lat": -23.3465,
+  "lon": -52.0956,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "411410406": {
+  "nome": "Pulinópolis",
+  "municipio": "4114104",
+  "municipio_nome": "Mandaguaçu",
+  "uf": "PR",
+  "lat": -23.2995,
+  "lon": -52.021301,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "420540705": {
+  "nome": "Florianópolis",
+  "municipio": "4205407",
+  "municipio_nome": "Florianópolis",
+  "uf": "SC",
+  "lat": -27.5975,
+  "lon": -48.549702,
+  "fonte": "ibge-localidades-2022:sede"
+ },
+ "420540740": {
+  "nome": "Ribeirão da Ilha",
+  "municipio": "4205407",
+  "municipio_nome": "Florianópolis",
+  "uf": "SC",
+  "lat": -27.7183,
+  "lon": -48.563202,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "420540751": {
+  "nome": "Trindade",
+  "municipio": "4205407",
+  "municipio_nome": "Florianópolis",
+  "uf": "SC",
+  "lat": -27.589383,
+  "lon": -48.5224,
+  "fonte": "nominatim:relation/20579078"
+ },
+ "420540752": {
+  "nome": "Saco Grande",
+  "municipio": "4205407",
+  "municipio_nome": "Florianópolis",
+  "uf": "SC",
+  "lat": -27.5428,
+  "lon": -48.500526,
+  "fonte": "nominatim:relation/4276525"
+ },
+ "420540753": {
+  "nome": "Saco dos Limões",
+  "municipio": "4205407",
+  "municipio_nome": "Florianópolis",
+  "uf": "SC",
+  "lat": -27.608268,
+  "lon": -48.534343,
+  "fonte": "nominatim:relation/20579077"
+ },
+ "420540754": {
+  "nome": "Estreito",
+  "municipio": "4205407",
+  "municipio_nome": "Florianópolis",
+  "uf": "SC",
+  "lat": -27.590731,
+  "lon": -48.57797,
+  "fonte": "nominatim:relation/19559461"
+ },
+ "420540755": {
+  "nome": "Coqueiros",
+  "municipio": "4205407",
+  "municipio_nome": "Florianópolis",
+  "uf": "SC",
+  "lat": -27.607126,
+  "lon": -48.578294,
+  "fonte": "nominatim:relation/20445089"
+ },
+ "420540756": {
+  "nome": "Tapera da Base",
+  "municipio": "4205407",
+  "municipio_nome": "Florianópolis",
+  "uf": "SC",
+  "lat": -27.686315,
+  "lon": -48.561225,
+  "fonte": "nominatim:relation/20579076"
+ },
+ "430900110": {
+  "nome": "Cândido Freire",
+  "municipio": "4309001",
+  "municipio_nome": "Giruá",
+  "uf": "RS",
+  "lat": -27.931499,
+  "lon": -54.372002,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "430900135": {
+  "nome": "Boca da Picada",
+  "municipio": "4309001",
+  "municipio_nome": "Giruá",
+  "uf": "RS",
+  "lat": -27.946689,
+  "lon": -54.3975,
+  "fonte": "nominatim:node/14057661906"
+ },
+ "432240030": {
+  "nome": "São Marcos",
+  "municipio": "4322400",
+  "municipio_nome": "Uruguaiana",
+  "uf": "RS",
+  "lat": -29.513201,
+  "lon": -56.844501,
+  "fonte": "ibge-localidades-2022:nome"
+ },
+ "432240036": {
+  "nome": "Sanchuri",
+  "municipio": "4322400",
+  "municipio_nome": "Uruguaiana",
+  "uf": "RS",
+  "lat": -29.542263,
+  "lon": -56.810083,
+  "fonte": "nominatim:relation/15772362"
+ },
+ "510183705": {
+  "nome": "Boa Esperança do Norte",
+  "municipio": "5101837",
+  "municipio_nome": "Boa Esperança do Norte",
+  "uf": "MT",
+  "lat": -13.5103,
+  "lon": -55.150002,
+  "fonte": "ibge-localidades-2022:sede"
+ }
+}

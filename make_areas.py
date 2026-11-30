@@ -4,7 +4,7 @@ escrito no centro visual.
 
 Uso: python3 make_areas.py <entrada.svg> <areas.json|areas.csv> <saida.svg>
                            [--fonte 14] [--sem-rotulos] [--area-minima 0.5]
-                           [--manter-internas]
+                           [--manter-internas] [--sem-aproximar] [--offline]
 
 Formato das áreas
 -----------------
@@ -18,6 +18,23 @@ Os ids são os dos <path> do SVG: "m" + código do município (7 dígitos) ou
 "d" + código do distrito (9 dígitos). Códigos sem prefixo também são aceitos
 (7 dígitos = município, 9 = distrito). Distritos só existem nos SVGs com a
 camada de distritos (svg_distritos/).
+
+Distritos ausentes da malha
+---------------------------
+A malha de svg_distritos/ é a do Censo 2022; distritos criados depois dele
+existem na API de localidades mas não têm <path>. Um id "d..." que falte no SVG
+é procurado na API e localizado por localizar_distritos.py (pontos do IBGE ou
+OpenStreetMap; cache em dados/distritos_localizados.json). O ponto é projetado
+no SVG e o distrito existente que o contém ("de origem") é dividido em células
+de Voronoi entre a sede dele e a(s) do(s) distrito(s) novo(s); nas áreas, o de
+origem passa a valer só a sua célula. Se o próprio município é novo (ausente do
+SVG), usa-se o contorno da malha municipal da API (dados/), sem recortar os
+vizinhos. Distritos sem coordenada conhecida ou fora do mapa são ignorados com
+aviso; códigos que não existem na API continuam sendo erro. Os contornos
+estimados aparecem também em <g id="distritos-aproximados"> (tracejado
+vermelho), com data-fonte dizendo de onde veio a posição.
+--sem-aproximar volta ao comportamento antigo (ausente = erro); --offline não
+consulta a rede, só o cache.
 
 Resultado
 ---------
@@ -44,7 +61,7 @@ de poucos décimos de px², descartados por --area-minima. O rótulo fica no pol
 o ponto interno mais distante da borda — ao contrário do centroide, ele
 sempre cai dentro da área, mesmo em formas côncavas ou com várias partes.
 """
-import argparse, csv, heapq, html, json, math, re, sys, unicodedata
+import argparse, csv, heapq, html, json, math, os, re, sys, unicodedata
 from collections import defaultdict
 
 ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -57,6 +74,10 @@ ap.add_argument("--area-minima", type=float, default=0.5,
                 help="descarta anéis menores que isso (px²): frestas entre vizinhos na malha máxima")
 ap.add_argument("--manter-internas", action="store_true",
                 help="não dissolve: o path da área é só a concatenação das partes")
+ap.add_argument("--sem-aproximar", action="store_true",
+                help="distritos ausentes do SVG são erro, em vez de aproximados")
+ap.add_argument("--offline", action="store_true",
+                help="para distritos ausentes, usa só o cache dados/distritos_localizados.json")
 args = ap.parse_args()
 
 PALETA = ["#8dd3c7", "#ffffb3", "#bebada", "#fb8072", "#80b1d3", "#fdb462",
@@ -105,14 +126,32 @@ for m in re.finditer(r'<path id="([md]\d+)"([^>]*?) d="([^"]*)"', svg):
     mun = re.search(r'data-municipio="(\d+)"', m.group(2))
     paths[m.group(1)] = (m.group(3), mun.group(1) if mun else None)
 
+tem_distritos = any(k.startswith("d") for k in paths)
+faltam = sorted({i for a in areas for i in a["ids"] if i not in paths})
+aprox, cache_loc = {}, None  # id -> registro de localizar_distritos (distritos fora da malha)
+if tem_distritos and not args.sem_aproximar and any(i[0] == "d" for i in faltam):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # funciona com python3 -I
+    import localizar_distritos as LD
+    cache_loc = LD.carregar_cache()
+    try:
+        for i in faltam:
+            if i[0] == "d":
+                r = LD.localizar(i[1:], cache_loc, rede=not args.offline)
+                if r:
+                    aprox[i] = r
+    finally:
+        LD.salvar_cache(cache_loc)
+
 erros = []
 for a in areas:
-    falta = [i for i in a["ids"] if i not in paths]
+    falta = [i for i in a["ids"] if i not in paths and i not in aprox]
     if falta:
         erros.append(f'  {a["nome"]}: {" ".join(falta)}')
 if erros:
-    dica = "" if any(k.startswith("d") for k in paths) else \
-        " (este SVG não tem camada de distritos)"
+    dica = "" if tem_distritos else " (este SVG não tem camada de distritos)"
+    if tem_distritos and not args.sem_aproximar:
+        dica = (" nem na API de localidades" +
+                (" (--offline: só o cache foi consultado)" if args.offline else ""))
     sys.exit("ids não encontrados no SVG" + dica + ":\n" + "\n".join(erros))
 
 dono, sobrepostos = {}, defaultdict(list)
@@ -280,6 +319,128 @@ def polylabel(rings, precision=10):
     return best[1], best[2]
 
 
+# ---------------------------------------------------------------- distritos fora da malha
+def contains(rings, x, y):
+    dentro = False
+    for r in rings:
+        for (ax, ay), (bx, by) in zip(r[-1:] + r[:-1], r):
+            if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax:
+                dentro = not dentro
+    return dentro
+
+
+def border_dist2(rings, x, y):
+    return min(seg_dist2(x, y, *a, *b) for r in rings for a, b in zip(r[-1:] + r[:-1], r))
+
+
+def clip_half(rings, s, t):
+    """Sutherland–Hodgman: parte dos anéis mais perto da semente s que da t. Funciona
+    com anéis côncavos; as arestas degeneradas que surgem sobre a mediatriz se
+    cancelam depois no dissolve()."""
+    nx, ny = t[0] - s[0], t[1] - s[1]
+    c = (nx * (s[0] + t[0]) + ny * (s[1] + t[1])) / 2
+    f = lambda p: nx * p[0] + ny * p[1] - c  # <= 0: lado de s
+    out = []
+    for r in rings:
+        res = []
+        for a, b in zip(r[-1:] + r[:-1], r):
+            fa, fb = f(a), f(b)
+            if (fa <= 0) != (fb <= 0):
+                p, q = (a, b) if a < b else (b, a)  # mesmo ponto nos dois lados da mediatriz
+                fp, fq = f(p), f(q)
+                k = fp / (fp - fq)
+                res.append((p[0] + k * (q[0] - p[0]), p[1] + k * (q[1] - p[1])))
+            if fb <= 0:
+                res.append(b)
+        if len(res) >= 3:
+            out.append(res)
+    return out
+
+
+def voronoi_split(rings, seeds):
+    """Divide os anéis entre as sementes {id: (x, y)} pela célula de Voronoi de cada uma."""
+    cells = {}
+    for i, s in seeds.items():
+        cell = rings
+        for j, t in seeds.items():
+            if j != i:
+                cell = clip_half(cell, s, t)
+        cell = [[(round(x), round(y)) for x, y in r] for r in cell]
+        cell = [[p for k, p in enumerate(r) if p != r[k - 1]] for r in cell]
+        cells[i] = [r for r in dissolve([r for r in cell if len(r) >= 3])
+                    if ring_area(r) >= args.area_minima * 100]
+    return cells
+
+
+aprox_d = {}  # id -> (d, fonte, registro), só para a camada de conferência
+if aprox:
+    sem_pos = [i for i, r in aprox.items() if r["lat"] is None]
+    for i in sem_pos:
+        r = aprox.pop(i)
+        print(f'aviso: {i} ({r["nome"]}, {r["municipio_nome"]}) não existe na malha do SVG e não foi '
+              f'localizado; ignorado. Para incluí-lo, ponha "lat"/"lon" em '
+              f'{os.path.relpath(LD.CACHE)}', file=sys.stderr)
+    projs, pais = {}, defaultdict(dict)
+    vb_w, vb_h = map(float, re.search(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', svg).groups())
+    dist_rings = {k: parse_d(d) for k, (d, mun) in paths.items() if k[0] == "d"}
+    for i, r in aprox.items():
+        if r["uf"] not in projs:
+            projs[r["uf"]] = LD.projecao(svg, r["uf"])
+        pj = projs[r["uf"]]
+        x, y = pj(r["lon"], r["lat"])
+        x, y = x * 10, y * 10
+        polys = LD.malha(r["uf"]).get(r["municipio"])
+        if "m" + r["municipio"] not in paths and polys and 0 <= x <= vb_w * 10 and 0 <= y <= vb_h * 10:
+            # município criado depois da malha do SVG: a malha atual da API (dados/) já
+            # tem o polígono dele. Os vizinhos de onde ele saiu não são recortados.
+            rings = [[(round(pj(lo, la)[0] * 10), round(pj(lo, la)[1] * 10)) for lo, la in ring]
+                     for poly in polys for ring in poly]
+            paths[i] = (to_d(dissolve(rings)), r["municipio"])
+            r = {**r, "fonte": r["fonte"] + "+malha-municipal-api"}
+            aprox_d[i] = (paths[i][0], r["fonte"], r)
+            print(f'{i} ({r["nome"]}): município ausente do SVG; contorno da malha municipal da API '
+                  f'(sobrepõe os distritos de onde foi desmembrado)', file=sys.stderr)
+            continue
+        # distrito existente que contém o ponto, preferindo o do mesmo município
+        dentro = [k for k, rr in dist_rings.items() if contains(rr, x, y)]
+        dentro.sort(key=lambda k: paths[k][1] != r["municipio"])
+        if not dentro:  # caiu numa fresta da simplificação ou junto à costa
+            perto = min(dist_rings, key=lambda k: (border_dist2(dist_rings[k], x, y),
+                                                   paths[k][1] != r["municipio"]))
+            if border_dist2(dist_rings[perto], x, y) <= 200 ** 2:  # 20 px
+                dentro = [perto]
+        if not dentro:
+            print(f'aviso: {i} ({r["nome"]}) cai fora do mapa ({x / 10:.0f},{y / 10:.0f} px); ignorado',
+                  file=sys.stderr)
+            continue
+        pais[dentro[0]][i] = (x, y)
+    for pai, novos in pais.items():
+        rings = dist_rings[pai]
+        rp = LD.localizar(pai[1:], cache_loc, rede=not args.offline)
+        sp = None
+        if rp and rp["lat"] is not None:
+            sp = projs[rp["uf"]](rp["lon"], rp["lat"])
+            sp = (sp[0] * 10, sp[1] * 10)
+            if not contains(rings, *sp):
+                sp = None
+        if sp is None or any(math.dist(sp, p) < 10 for p in novos.values()):
+            sp = polylabel(rings)  # sede do distrito de origem desconhecida: centro visual
+        seeds = {pai: sp, **novos}
+        cells = voronoi_split(rings, seeds)
+        paths[pai] = (to_d(cells[pai]), paths[pai][1])
+        for i in novos:
+            r = aprox[i]
+            paths[i] = (to_d(cells[i]), r["municipio"])
+            aprox_d[i] = (paths[i][0], r["fonte"], r)
+            print(f'{i} ({r["nome"]}): aproximado dentro de {pai} '
+                  f'({len(novos)} novo(s) no mesmo distrito; posição: {r["fonte"]})', file=sys.stderr)
+    LD.salvar_cache(cache_loc)
+    ignorados = {i for i in aprox if i not in paths} | set(sem_pos)
+    if ignorados:
+        for a in areas:
+            a["ids"] = [i for i in a["ids"] if i not in ignorados]
+
+
 # ---------------------------------------------------------------- saída
 def slug(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
@@ -320,6 +481,16 @@ for n, a in enumerate(areas):
 # rótulos numa camada própria, acima de todas as formas, para nenhuma área cobrir o
 # nome de outra; data-area liga cada rótulo ao <g> da sua área
 out = [MARCA, f'<style>{style}</style>', '<g id="areas">', *formas, '</g>']
+if aprox_d:  # contorno estimado dos distritos que não existem na malha
+    out.append('<style>.dist-aprox{fill:none;stroke:#b03a2e;stroke-width:.9;'
+               'stroke-dasharray:1.5 1.5;stroke-linejoin:round;pointer-events:none}</style>')
+    out.append('<g id="distritos-aproximados">')
+    for i, (d, fonte, r) in sorted(aprox_d.items()):
+        nome = html.escape(r["nome"])
+        out.append(f'<path id="aprox-{i}" class="dist-aprox" data-nome="{nome}" '
+                   f'data-municipio="{r["municipio"]}" data-fonte="{html.escape(fonte)}" '
+                   f'd="{d}"><title>{nome} (contorno aproximado)</title></path>')
+    out.append('</g>')
 if rotulos:
     out += ['<g id="areas-rotulos">', *rotulos, '</g>']
 
