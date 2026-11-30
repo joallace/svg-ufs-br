@@ -1,0 +1,51 @@
+@* Gerado por make_blazor.py a partir de svg_areas/. Não edite: rode o script de novo. *@
+
+@* Escolhe MapaAreas<UF> pela sigla. Os demais parâmetros (DadosAcompanhamento,
+   QueryAtual, AreaDestaque, Cores...) são repassados ao componente da UF. *@
+
+@if (tipo is not null)
+{
+    <DynamicComponent Type="tipo" Parameters="Extras" />
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public string Uf { get; set; } = "";
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? Extras { get; set; }
+
+    /// <summary>UFs que têm mapa de áreas.</summary>
+    public static readonly IReadOnlyList<string> Ufs = ["AC", "AL", "AM", "AP", "BA", "CE", "ES", "GO", "MA", "MG", "MS", "MT", "PA", "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO"];
+
+    private Type? tipo => Uf?.ToUpperInvariant() switch
+    {
+        "AC" => typeof(MapaAreasAC),
+        "AL" => typeof(MapaAreasAL),
+        "AM" => typeof(MapaAreasAM),
+        "AP" => typeof(MapaAreasAP),
+        "BA" => typeof(MapaAreasBA),
+        "CE" => typeof(MapaAreasCE),
+        "ES" => typeof(MapaAreasES),
+        "GO" => typeof(MapaAreasGO),
+        "MA" => typeof(MapaAreasMA),
+        "MG" => typeof(MapaAreasMG),
+        "MS" => typeof(MapaAreasMS),
+        "MT" => typeof(MapaAreasMT),
+        "PA" => typeof(MapaAreasPA),
+        "PB" => typeof(MapaAreasPB),
+        "PE" => typeof(MapaAreasPE),
+        "PI" => typeof(MapaAreasPI),
+        "PR" => typeof(MapaAreasPR),
+        "RJ" => typeof(MapaAreasRJ),
+        "RN" => typeof(MapaAreasRN),
+        "RO" => typeof(MapaAreasRO),
+        "RR" => typeof(MapaAreasRR),
+        "RS" => typeof(MapaAreasRS),
+        "SC" => typeof(MapaAreasSC),
+        "SE" => typeof(MapaAreasSE),
+        "SP" => typeof(MapaAreasSP),
+        "TO" => typeof(MapaAreasTO),
+        _ => null,
+    };
+}

@@ -1,0 +1,158 @@
+/* O SVG é renderizado pelo componente filho (MapaBrasil, MapaAreas<UF>), por isso as
+   regras dele usam ::deep. */
+
+.mapa {
+    display: grid;
+    place-items: center;
+    gap: 1rem;
+}
+
+.mapa-calor {
+    display: flex;
+    place-content: center;
+    place-items: center;
+    gap: 1rem;
+}
+
+.mapa-calor ::deep .svg-mapa {
+    width: 600px;
+    height: auto;
+}
+
+.seletor-dado {
+    display: flex;
+    place-items: center;
+
+    span {
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+}
+
+.selecionado {
+    font-weight: bold;
+}
+
+.esquerda {
+    display: grid;
+    place-items: end;
+    gap: 2rem;
+
+    span {
+        white-space: nowrap;
+        font-size: 11px
+    }
+}
+
+.grafico-informados {
+    display: grid;
+    place-items: center;
+
+    span {
+        font-size: 10px;
+    }
+}
+
+.donut-inner-text {
+    fill: var(--mud-palette-text-primary);
+}
+
+::deep .mud-chart-donut path:first-child,
+::deep .mud-chart-donut path:last-child {
+    stroke: #fff;
+    stroke-width: 2.0808;
+}
+
+/* SVG */
+
+::deep .svg-mapa path {
+    transition: all 0.2s ease;
+}
+
+::deep .svg-mapa a text {
+    font: 12px Arial-BoldMT, sans-serif;
+}
+
+::deep .svg-mapa a {
+    text-decoration: none;
+}
+
+::deep .svg-mapa a:hover {
+    cursor: pointer;
+    text-decoration: none;
+}
+
+::deep .svg-mapa a:hover path,
+::deep .svg-mapa a:hover .circle {
+    fill: var(--cor-destaque-mapa);
+}
+
+::deep .svg-mapa a:hover .circle {
+    cursor: pointer;
+}
+
+::deep .svg-mapa a:hover text {
+    fill: var(--cor-fonte);
+    transition: all 0.2s ease;
+}
+
+::deep .svg-mapa a.disabled:hover path {
+    fill: #777 !important;
+}
+
+::deep .svg-mapa a.disabled:hover .circle {
+    fill: #999 !important;
+    cursor: default !important;
+}
+
+::deep .svg-mapa .active path {
+    fill: var(--cor-destaque-mapa) !important;
+}
+
+::deep .svg-mapa a.active text {
+    fill: #fff !important;
+}
+
+::deep .svg-mapa .circle {
+    stroke: #999;
+    stroke-width: 1.0404;
+}
+
+/* Rótulos das áreas: fora dos links, por cima de todas as formas; o contorno (halo)
+   tem a cor da área (atributo stroke). */
+::deep .svg-mapa .rotulos text {
+    font-family: Arial-BoldMT, Arial, sans-serif;
+    font-weight: bold;
+    text-anchor: middle;
+    dominant-baseline: central;
+    paint-order: stroke;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+::deep .svg-mapa .rotulos text.active {
+    fill: #fff !important;
+    stroke: var(--cor-destaque-mapa) !important;
+}
+
+@media screen and (max-width: 1536px) {
+    .mapa-calor ::deep .svg-mapa {
+        width: 400px !important;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .mapa-calor {
+        display: grid;
+        gap: 0;
+    }
+
+    .esquerda {
+        gap: 0;
+    }
+
+    .mapa-calor ::deep .svg-mapa {
+        width: 350px !important;
+    }
+}

@@ -1,0 +1,178 @@
+@using PM.Coleta.Api.Compartilhado
+@typeparam TDado
+
+@* Moldura comum dos mapas de calor (MapaBrasil e MapaAreas<UF>): legenda, gráfico de
+   informados, seletor Emitidos/Informados e cálculo das cores. O SVG vem em ChildContent,
+   que recebe este componente como contexto: context.Dado("chave"), context.Classe("chave"). *@
+
+<div class="mapa">
+    <div class="mapa-calor">
+        <div class="esquerda">
+            <LegendaMapa Cores="Cores"
+                         CorDesativado="@CorDesativado"
+                         ValorMax="MostrarInformados || totalEmitidos == 0 ? 1.0m : (decimal)maxEmitidos / totalEmitidos"
+                         CorMax="@CorMax"
+                         CorMin="@CorMin" />
+            @if (totalEmitidos != 0)
+            {
+                <div class="grafico-informados">
+                    <MudChart T="int"
+                              ChartType="ChartType.Donut"
+                              ChartSeries="dadosGraficoPorcentagem"
+                              ChartLabels="@(["Informados", "Pendentes"])"
+                              ChartOptions="opcoesGraficoPorcentagem"
+                              Width="48px"
+                              Height="48px">
+                        <CustomGraphics>
+                            <text class="donut-inner-text"
+                                  x="50%" y="50%"
+                                  dominant-baseline="middle"
+                                  text-anchor="middle"
+                                  font-family="Helvetica"
+                                  font-size="60">
+                                @(porcentagemInformados)%
+                            </text>
+                        </CustomGraphics>
+                    </MudChart>
+                    <span>% informados</span>
+                </div>
+            }
+        </div>
+
+        @ChildContent(this)
+    </div>
+    <div class="seletor-dado">
+        <span class="@(MostrarInformados ? null : "selecionado")" @onclick="() => MostrarInformados = false">Emitidos</span>
+        <MudSwitch @bind-Value="MostrarInformados" />
+        <span class="@(MostrarInformados ? "selecionado" : null)" @onclick="() => MostrarInformados = true">Informados</span>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public RenderFragment<MapaCalor<TDado>> ChildContent { get; set; } = default!;
+
+    [Parameter]
+    public IList<TDado>? Dados { get; set; } = [];
+
+    /// <summary>Chave de cada item, a mesma usada no SVG (sigla da UF ou código da área).</summary>
+    [Parameter, EditorRequired]
+    public Func<TDado, string> Chave { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public Func<TDado, int> Emitidos { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public Func<TDado, int> Informados { get; set; } = default!;
+
+    /// <summary>Percentual de informados, de 0 a 100.</summary>
+    [Parameter, EditorRequired]
+    public Func<TDado, decimal> PercentualInformados { get; set; } = default!;
+
+    /// <summary>Link de cada item com questionários emitidos.</summary>
+    [Parameter, EditorRequired]
+    public Func<TDado, string> Url { get; set; } = default!;
+
+    [Parameter]
+    public string? Destaque { get; set; }
+
+    [Parameter]
+    public IList<string> Cores { get; set; } = ["#FFFFB8", "#c0df66", "#80bf66", "#409f66", "#007f66"];
+
+    [Parameter]
+    public string CorMin { get; set; } = "#FFFFDD";
+
+    [Parameter]
+    public string CorMax { get; set; } = "#004F3F";
+
+    [Parameter]
+    public string CorDesativado { get; set; } = "#777";
+
+    public record DadosMapa(string? Url, string? CorPreenchimento, string? CorBorda);
+
+    /// <summary>Cores e link do item; itens ausentes de Dados aparecem desativados.</summary>
+    public DadosMapa Dado(string chave) =>
+        dadosMapa.TryGetValue(chave, out var d) ? d : new DadosMapa(null, CorDesativado, "#fff");
+
+    public string Classe(string chave) => Destaque == chave ? "active" : "";
+
+    private Dictionary<string, DadosMapa> dadosMapa = [];
+
+    private int totalEmitidos;
+
+    private int totalInformados;
+
+    private int maxEmitidos;
+
+    private string porcentagemInformados = "0";
+
+    private List<ChartSeries<int>> dadosGraficoPorcentagem = null!;
+
+    private DonutChartOptions opcoesGraficoPorcentagem = new()
+    {
+        ChartPalette = ["#007f66", "lightcoral"],
+        ShowLegend = false,
+        ShowToolTips = false
+    };
+
+    private bool mostrarInformados = true;
+
+    private bool MostrarInformados
+    {
+        get => mostrarInformados;
+        set
+        {
+            if (mostrarInformados == value) return;
+            mostrarInformados = value;
+            dadosMapa = calcularDadosMapa();
+        }
+    }
+
+    protected override void OnParametersSet()
+    {
+        var dados = Dados ?? [];
+
+        maxEmitidos = dados.Select(Emitidos).DefaultIfEmpty(0).Max();
+        totalEmitidos = dados.Sum(Emitidos);
+        totalInformados = dados.Sum(Informados);
+
+        porcentagemInformados = totalInformados == 0 ? "0" : $"{((decimal)totalInformados / totalEmitidos * 100):F1}";
+        dadosGraficoPorcentagem = [new ChartSeries<int>() { Data = [totalInformados, totalEmitidos - totalInformados] }];
+
+        dadosMapa = calcularDadosMapa();
+    }
+
+    private Dictionary<string, DadosMapa> calcularDadosMapa()
+    {
+        var dicionario = new Dictionary<string, DadosMapa>();
+        foreach (var d in Dados ?? [])
+        {
+            var semEmitidos = Emitidos(d) == 0;
+            var pct = porcentagem(d);
+            dicionario[Chave(d)] = new DadosMapa(
+                semEmitidos ? null : Url(d),
+                gerarCor(pct, MostrarInformados && semEmitidos),
+                (MostrarInformados && semEmitidos || pct > 0.66m) ? "#fff" : "#555");
+        }
+        return dicionario;
+    }
+
+    private decimal porcentagem(TDado d) =>
+        MostrarInformados ? PercentualInformados(d) / 100m
+        : maxEmitidos == 0 ? 0m
+        : (decimal)Emitidos(d) / maxEmitidos;
+
+    private string? gerarCor(decimal pct, bool desativado)
+    {
+        if (desativado)
+            return CorDesativado;
+
+        if (pct == 1m)
+            return CorMax;
+
+        if (pct == 0m)
+            return CorMin;
+
+        return ColorGradient.GetColor(pct, Cores);
+    }
+}

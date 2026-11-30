@@ -1,0 +1,75 @@
+@using PM.Coleta.Api.Compartilhado
+
+@* Mapa de calor das áreas de uma UF. A geometria vem dos componentes MapaAreas<UF>
+   gerados por make_blazor.py; use-os (ou MapaAreasUF) em vez deste diretamente.
+   Parâmetros não declarados aqui (Cores, CorMin, CorMax, CorDesativado) seguem para MapaCalor. *@
+
+<MapaCalor TDado="RespostaAcompanhamentoColetaPorArea"
+           Dados="DadosAcompanhamento"
+           Chave="a => a.CodigoArea"
+           Emitidos="a => a.QuestionariosEmitidos"
+           Informados="a => a.QuestionariosInformados"
+           PercentualInformados="a => a.PercentualQuestionariosInformados"
+           Url="@(a => $"/coleta/{Uf}/{a.CodigoArea}{QueryAtual}")"
+           Destaque="@AreaDestaque"
+           @attributes="Extras">
+    <svg class="svg-mapa"
+         version="1.1"
+         xmlns="http://www.w3.org/2000/svg"
+         viewBox="@ViewBox">
+        <g>
+            @foreach (var forma in Formas)
+            {
+                var dado = context.Dado(forma.Codigo);
+                <CustomLink Href="@dado.Url" Class="@context.Classe(forma.Codigo)">
+                    <path stroke="@dado.CorBorda"
+                          fill="@dado.CorPreenchimento"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          fill-rule="evenodd"
+                          d="@forma.Caminho"><title>@forma.Nome</title></path>
+                </CustomLink>
+            }
+        </g>
+        <g class="rotulos">
+            @foreach (var forma in Formas)
+            {
+                var dado = context.Dado(forma.Codigo);
+                <text class="@context.Classe(forma.Codigo)"
+                      x="@forma.X"
+                      y="@forma.Y"
+                      font-size="@forma.TamanhoFonte"
+                      fill="@dado.CorBorda"
+                      stroke="@dado.CorPreenchimento">@forma.Nome</text>
+            }
+        </g>
+    </svg>
+</MapaCalor>
+
+@code {
+    /// <summary>Contorno de uma área, em coordenadas do viewBox.</summary>
+    public record FormaArea(string Codigo, string Nome, string Caminho, int X, int Y, int TamanhoFonte);
+
+    [Parameter, EditorRequired]
+    public string Uf { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public string ViewBox { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<FormaArea> Formas { get; set; } = [];
+
+    [Parameter]
+    public string QueryAtual { get; set; } = "";
+
+    /// <summary>CodigoArea da área destacada.</summary>
+    [Parameter]
+    public string? AreaDestaque { get; set; }
+
+    [Parameter]
+    public IList<RespostaAcompanhamentoColetaPorArea>? DadosAcompanhamento { get; set; } = [];
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? Extras { get; set; }
+}
