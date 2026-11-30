@@ -5,8 +5,9 @@ Uso: python3 make_areas_br.py <areas.json|areas.csv> [--base svg_distritos]
                               [--saida svg_areas] [--todas-ufs]
                               [-- <opções repassadas ao make_areas.py>]
 
-O formato das áreas é o mesmo do make_areas.py (lista de {"nome", "ids", "cor"},
-objeto {"Nome": [ids]} ou CSV nome,id[,cor]). A UF de cada id vem dos dois
+O formato das áreas é o mesmo do make_areas.py (lista de {"nome", "ids", "cor",
+"id"}, objeto {"Nome": [ids]}, objeto {"id_da_area": {"nome", "ids", "cor"}} ou
+CSV nome,id[,cor]); o id da área vira id="a<id>" no SVG de cada UF. A UF de cada id vem dos dois
 primeiros dígitos do código IBGE (m<7 dígitos> ou d<9 dígitos>), então uma área
 pode misturar municípios/distritos de várias UFs: cada UF recebe só a sua parte,
 com o mesmo nome e a mesma cor. Áreas sem "cor" recebem uma da paleta pela
@@ -76,7 +77,9 @@ def load_areas(path):
         return areas
     data = json.load(open(path, encoding="utf-8"))
     if isinstance(data, dict):
-        data = [{"nome": k, "ids": v} for k, v in data.items()]
+        # {"Nome": [ids]} ou {"id_da_area": {"nome": ..., "ids": [...], "cor": ...}}
+        data = [dict(v, id=v.get("id", k)) if isinstance(v, dict) else {"nome": k, "ids": v}
+                for k, v in data.items()]
     return data
 
 
@@ -93,7 +96,10 @@ for n, a in enumerate(areas):
             continue
         partes.setdefault(uf, []).append(i)
     for uf, ids in partes.items():
-        por_uf.setdefault(uf, []).append({"nome": a["nome"], "ids": ids, "cor": cor})
+        parte = {"nome": a["nome"], "ids": ids, "cor": cor}
+        if a.get("id") is not None:
+            parte["id"] = a["id"]
+        por_uf.setdefault(uf, []).append(parte)
 if invalidos:
     sys.exit("ids com código de UF desconhecido:\n  " + "\n  ".join(invalidos))
 

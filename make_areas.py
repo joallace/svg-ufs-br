@@ -11,7 +11,11 @@ Formato das áreas
 -----------------
 JSON, lista de objetos:
     [{"nome": "Sertão", "ids": ["m2500106", "d250020505"], "cor": "#f4d58d"}, ...]
-("cor" é opcional) ou um objeto {"Sertão": ["m2500106", ...], ...}.
+("cor" e "id" são opcionais), um objeto {"Sertão": ["m2500106", ...], ...} ou um
+objeto indexado pelo id da área:
+    {"25001": {"nome": "Sertão", "ids": ["m2500106", ...], "cor": "#f4d58d"}, ...}
+O <g> de cada área recebe id="a<id da área>" (ou "a<nome sem acentos>" quando a
+área não tem id); o rótulo e data-nome usam "nome".
 
 CSV com cabeçalho "nome,id" (e opcionalmente "cor"), uma linha por parte.
 
@@ -43,13 +47,13 @@ Resultado
 ---------
 Antes de </svg> é inserido:
     <g id="areas">
-      <g id="area-sertao" class="area" data-nome="Sertão" data-ids="m... d...">
+      <g id="a25001" class="area" data-nome="Sertão" data-ids="m... d...">
         <path class="area-forma" fill="#..." fill-rule="evenodd" d="..."><title>Sertão</title></path>
       </g>
       ...
     </g>
     <g id="areas-rotulos">
-      <text class="area-rotulo" data-area="area-sertao" x=".." y="..">Sertão</text>
+      <text class="area-rotulo" data-area="a25001" x=".." y="..">Sertão</text>
       ...
     </g>
 Os rótulos ficam numa camada à parte, acima de todas as formas, para que uma
@@ -117,7 +121,9 @@ def load_areas(path):
     else:
         data = json.load(open(path, encoding="utf-8"))
         if isinstance(data, dict):
-            data = [{"nome": k, "ids": v} for k, v in data.items()]
+            # {"Nome": [ids]} ou {"id_da_area": {"nome": ..., "ids": [...], "cor": ...}}
+            data = [dict(v, id=v.get("id", k)) if isinstance(v, dict) else {"nome": k, "ids": v}
+                    for k, v in data.items()]
         areas = data
     for a in areas:
         a["ids"] = list(dict.fromkeys(norm_id(i) for i in a["ids"]))
@@ -466,6 +472,10 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-") or "area"
 
 
+def id_svg(s):
+    return re.sub(r"[^A-Za-z0-9_-]+", "-", str(s).strip()).strip("-") or "area"
+
+
 MARCA = "<!-- make_areas.py -->"
 style = ('.area-forma{fill-opacity:.55;stroke:#1d2731;stroke-width:1.4;stroke-linejoin:round}'
          '.area:hover .area-forma{fill-opacity:.8}'
@@ -481,7 +491,7 @@ for n, a in enumerate(areas):
     rings = [r for i in partes for r in parse_d(paths[i][0])]
     if not args.manter_internas:
         rings = [r for r in dissolve(rings) if ring_area(r) >= args.area_minima * 100]
-    s = base = "area-" + slug(a["nome"])
+    s = base = "a" + (id_svg(a["id"]) if a.get("id") is not None else slug(a["nome"]))
     k = 2
     while s in slugs:
         s, k = f"{base}-{k}", k + 1
