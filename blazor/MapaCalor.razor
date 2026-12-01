@@ -24,14 +24,9 @@
                               Width="48px"
                               Height="48px">
                         <CustomGraphics>
-                            <text class="donut-inner-text"
-                                  x="50%" y="50%"
-                                  dominant-baseline="middle"
-                                  text-anchor="middle"
-                                  font-family="Helvetica"
-                                  font-size="60">
-                                @(porcentagemInformados)%
-                            </text>
+                            @* <text> literal não é permitido aqui (RZ1023: o Razor o trata como sua
+                               tag de transição); por isso o elemento SVG é emitido como MarkupString. *@
+                            @((MarkupString)$"<text class=\"donut-inner-text\" x=\"50%\" y=\"50%\" dominant-baseline=\"middle\" text-anchor=\"middle\" font-family=\"Helvetica\" font-size=\"60\">{porcentagemInformados}%</text>")
                         </CustomGraphics>
                     </MudChart>
                     <span>% informados</span>
